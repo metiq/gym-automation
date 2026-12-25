@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>GymAutomation.Testing</PackageId>
+    <Description>Test helpers for GymAutomation provider authors: a fake HTTP handler and a contract check that every connector must pass. Works with any test framework.</Description>
+    <PackageTags>gym;check-ins;partners;testing</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GymAutomation\GymAutomation.csproj" />
+  </ItemGroup>
+
+</Project>

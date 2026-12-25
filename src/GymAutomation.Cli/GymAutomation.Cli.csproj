@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>gym-automation</AssemblyName>
+    <RootNamespace>GymAutomation.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>gym-automation</ToolCommandName>
+    <PackageId>GymAutomation.Cli</PackageId>
+    <Description>Command-line tool that reads member check-ins from gym partner portals (Sportmaster, FitKit). JSON on stdout, for people and AI agents.</Description>
+    <!-- Run on newer runtimes too when .NET 10 is not installed. -->
+    <RollForward>Major</RollForward>
+    <!-- Standalone Linux builds must not depend on an installed libicu. Not on Windows: it needs ICU to find "Europe/Skopje". -->
+    <InvariantGlobalization Condition="$(RuntimeIdentifier.StartsWith('linux'))">true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GymAutomation.Sportmaster\GymAutomation.Sportmaster.csproj" />
+    <ProjectReference Include="..\GymAutomation.FitKit\GymAutomation.FitKit.csproj" />
+    <InternalsVisibleTo Include="GymAutomation.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>GymAutomation.FitKit</PackageId>
+    <Description>GymAutomation provider for the FitKit provider portal (provider.fitkit.app): reads completed bookings (check-ins). Read-only.</Description>
+    <PackageTags>gym;check-ins;partners;fitkit</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GymAutomation\GymAutomation.csproj" />
+    <Compile Include="..\Shared\Json.cs" Link="Internal\Json.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GymAutomation.FitKit.Tests" />
+  </ItemGroup>
+
+</Project>

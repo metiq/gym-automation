@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>GymAutomation.Sportmaster</PackageId>
+    <Description>GymAutomation provider for the Sportmaster facility portal (app.sportmaster.mk): reads member visits with the per-visit price. Read-only.</Description>
+    <PackageTags>gym;check-ins;partners;sportmaster</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GymAutomation\GymAutomation.csproj" />
+    <Compile Include="..\Shared\Json.cs" Link="Internal\Json.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GymAutomation.Sportmaster.Tests" />
+  </ItemGroup>
+
+</Project>

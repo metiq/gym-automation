@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GymAutomation/GymAutomation.csproj" />
+    <Project Path="src/GymAutomation.Sportmaster/GymAutomation.Sportmaster.csproj" />
+    <Project Path="src/GymAutomation.FitKit/GymAutomation.FitKit.csproj" />
+    <Project Path="src/GymAutomation.Testing/GymAutomation.Testing.csproj" />
+    <Project Path="src/GymAutomation.Cli/GymAutomation.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GymAutomation.Tests/GymAutomation.Tests.csproj" />
+    <Project Path="tests/GymAutomation.Sportmaster.Tests/GymAutomation.Sportmaster.Tests.csproj" />
+    <Project Path="tests/GymAutomation.FitKit.Tests/GymAutomation.FitKit.Tests.csproj" />
+    <Project Path="tests/GymAutomation.LiveTests/GymAutomation.LiveTests.csproj" />
+  </Folder>
+</Solution>

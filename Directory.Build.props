@@ -1,0 +1,36 @@
+<Project>
+  <!--
+    Self-contained on purpose: no import of a parent Directory.Build.props, so this repository builds the same
+    when it is checked out on its own or nested inside another repository.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <Version>0.2.0</Version>
+    <Authors>GymAutomation contributors</Authors>
+    <Copyright>Copyright (c) 2026 GymAutomation contributors</Copyright>
+    <PackageProjectUrl>https://github.com/metiq/gym-automation</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/metiq/gym-automation</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts</PackageOutputPath>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <!-- Debugging into the packages: symbols in a .snupkg and sources embedded in the PDB. -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'true' or '$(TF_BUILD)' == 'true' or '$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

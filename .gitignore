@@ -1,0 +1,17 @@
+# Secrets and captured portal data: never commit
+.env
+.env.*
+!.env.example
+captures/
+*.har
+.tokens/
+
+# .NET
+bin/
+obj/
+artifacts/
+publish/
+*.user
+*.suo
+.vs/
+TestResults/
