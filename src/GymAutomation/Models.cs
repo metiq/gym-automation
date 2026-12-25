@@ -1,6 +1,16 @@
 namespace GymAutomation;
 
-/// <summary>One member visit that a partner pays the gym for.</summary>
+/// <summary>What a <see cref="PartnerCheckIn"/> row stands for. Partners pay for the two kinds differently.</summary>
+public enum PartnerCheckInKind
+{
+    /// <summary>One visit, paid per visit.</summary>
+    Visit = 0,
+
+    /// <summary>The purchase of a monthly subscription, paid once per period. Not a visit.</summary>
+    Subscription = 1,
+}
+
+/// <summary>One item that a partner pays the gym for: a member visit or, see <see cref="Kind"/>, a subscription.</summary>
 public sealed record PartnerCheckIn
 {
     /// <summary>Name of the partner that reported the visit, equal to <see cref="IPartnerConnector.Partner"/>.</summary>
@@ -8,6 +18,9 @@ public sealed record PartnerCheckIn
 
     /// <summary>The partner's own id for this visit or booking. Unique per partner.</summary>
     public required string Id { get; init; }
+
+    /// <summary>Whether this is a visit (the default) or a monthly subscription.</summary>
+    public PartnerCheckInKind Kind { get; init; }
 
     /// <summary>Visit date as the partner records it (the gym's local date).</summary>
     public required DateOnly Date { get; init; }

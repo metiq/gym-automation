@@ -10,7 +10,7 @@
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <Authors>GymAutomation contributors</Authors>
     <Copyright>Copyright (c) 2026 GymAutomation contributors</Copyright>
     <PackageProjectUrl>https://github.com/metiq/gym-automation</PackageProjectUrl>

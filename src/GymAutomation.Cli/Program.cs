@@ -76,6 +76,8 @@ static async Task<int> CheckIns(DateRange range, string format, List<IPartnerCli
         {
             partner = client.Partner,
             count = items.Count,
+            visits = items.Count(i => i.Kind == PartnerCheckInKind.Visit),
+            subscriptions = items.Count(i => i.Kind == PartnerCheckInKind.Subscription),
             totalPrice = items.Any(i => i.Price is not null) ? items.Sum(i => i.Price ?? 0) : (decimal?)null,
         });
     }
@@ -148,6 +150,7 @@ namespace GymAutomation.Cli
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             WriteIndented = true,
+            Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // keep Cyrillic names readable
         };
 
@@ -160,12 +163,13 @@ namespace GymAutomation.Cli
     {
         public static void Write(TextWriter w, IEnumerable<PartnerCheckIn> rows)
         {
-            w.WriteLine("partner,id,date,checkedInAt,memberName,memberId,memberEmail,memberPhone,activity,price");
+            w.WriteLine("partner,id,date,checkedInAt,memberName,memberId,memberEmail,memberPhone,activity,price,kind");
             foreach (var r in rows)
                 w.WriteLine(string.Join(',',
                     r.Partner, r.Id, r.Date.ToString("yyyy-MM-dd"), r.CheckedInAt?.ToString("O"),
                     Esc(r.MemberName), r.MemberId, Esc(r.MemberEmail), Esc(r.MemberPhone), Esc(r.Activity),
-                    r.Price?.ToString(CultureInfo.InvariantCulture)));
+                    r.Price?.ToString(CultureInfo.InvariantCulture),
+                    r.Kind == PartnerCheckInKind.Subscription ? "subscription" : "visit"));
         }
 
         private static string Esc(string? s) =>
@@ -275,7 +279,8 @@ namespace GymAutomation.Cli
               SPORTMASTER_USERNAME, SPORTMASTER_PASSWORD
               FITKIT_EMAIL, FITKIT_PASSWORD, FITKIT_SITE_IDS (optional, comma-separated), FITKIT_LANGUAGE (default en)
 
-            Output: JSON on stdout { from, to, partners: [{ partner, count, totalPrice }], checkIns: [...] }.
+            Output: JSON on stdout { from, to, partners: [{ partner, count, visits, subscriptions, totalPrice }],
+            checkIns: [...] }. count = visits + subscriptions; a bought FitKit subscription is one row of kind "subscription".
             Progress and errors go to stderr; errors are one JSON line { error, reason, partner, message }.
             reason: invalid-credentials, two-factor-required, account-not-supported, token-rejected,
             transient (retry later), api, missing-credentials.

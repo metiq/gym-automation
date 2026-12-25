@@ -53,6 +53,7 @@ On Linux and macOS, also pass `--store-password-in-clear-text`; NuGet cannot enc
 | | Sportmaster | FitKit |
 |---|---|---|
 | Fields | `CheckedInAt`, `MemberId`, `MemberPhone`, `Price` | `MemberEmail`, `Activity` (no price per visit) |
+| `Kind` | Always `Visit` | `Visit`, or `Subscription` for a bought monthly subscription, which FitKit bills apart from the visits |
 | Token lifetime | Not reported (`ExpiresAt` null). Observed still valid after 16 days, and not ended by later logins. | About one year |
 
 Neither portal offers a usable refresh, so an expired or rejected token means the user logs in again.
@@ -308,13 +309,13 @@ Output on stdout (JSON by default):
   "from": "2026-11-01",
   "to": "2026-11-30",
   "partners": [
-    { "partner": "sportmaster", "count": 1, "totalPrice": 100 },
-    { "partner": "fitkit", "count": 1 }
+    { "partner": "sportmaster", "count": 1, "visits": 1, "subscriptions": 0, "totalPrice": 100 },
+    { "partner": "fitkit", "count": 1, "visits": 1, "subscriptions": 0 }
   ],
   "checkIns": [
-    { "partner": "sportmaster", "id": "100001", "date": "2026-11-03", "checkedInAt": "2026-11-03T08:12:51+00:00",
+    { "partner": "sportmaster", "id": "100001", "kind": "visit", "date": "2026-11-03", "checkedInAt": "2026-11-03T08:12:51+00:00",
       "memberName": "Test Member", "memberId": "5001", "memberPhone": "070000000", "price": 100 },
-    { "partner": "fitkit", "id": "0b1c2d3e-...", "date": "2026-11-03",
+    { "partner": "fitkit", "id": "0b1c2d3e-...", "kind": "visit", "date": "2026-11-03",
       "memberName": "Another Member", "memberEmail": "member@example.com", "activity": "Gym" }
   ]
 }

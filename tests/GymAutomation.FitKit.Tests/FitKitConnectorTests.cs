@@ -137,6 +137,18 @@ public class FitKitConnectorTests
     }
 
     [Fact]
+    public async Task A_monthly_booking_is_a_subscription_and_every_other_one_a_visit()
+    {
+        static string WithBehavior(string id, string behavior) => Booking(id, "2026-11-10").Replace("\"status\"", $"\"booking_behavior\":\"{behavior}\",\"status\"");
+        var http = new FakePartnerHttp(_ => FakePartnerHttp.Json(Page(3, null, WithBehavior("m", "monthly"), WithBehavior("s", "standard"), Booking("u", "2026-11-10"))));
+
+        var checkIns = await Connector(http).CreateClient("t", ["s"]).GetCheckInsAsync(DateRange.Month(2026, 11));
+
+        Assert.Equal(PartnerCheckInKind.Subscription, checkIns.Single(c => c.Id == "m").Kind);
+        Assert.All(checkIns.Where(c => c.Id != "m"), c => Assert.Equal(PartnerCheckInKind.Visit, c.Kind));
+    }
+
+    [Fact]
     public async Task Lists_managed_sites_for_a_token()
     {
         var http = new FakePartnerHttp(_ => FakePartnerHttp.Json(Manager));

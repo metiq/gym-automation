@@ -29,6 +29,7 @@ public sealed class FitKitOptions
 /// <list type="bullet">
 /// <item>Tokens: FitKit reports a lifetime of one year (<see cref="PartnerToken.ExpiresAt"/>). There is no refresh.</item>
 /// <item>Prices: FitKit bookings carry no price; <see cref="PartnerCheckIn.Price"/> is always null.</item>
+/// <item>Subscriptions: a bought monthly subscription is one row with <see cref="PartnerCheckInKind.Subscription"/>.</item>
 /// <item>Sites: by default every company site the account manages is read. Use
 /// <see cref="CreateClient(string, IEnumerable{string})"/> to read specific sites (ids from <see cref="GetManagedSiteIdsAsync"/>).</item>
 /// <item>Revocation: not supported yet (the portal's logout has not been verified).</item>
@@ -187,6 +188,8 @@ public sealed class FitKitConnector : PartnerConnector
     {
         Partner = Partner,
         Id = item.Str("id") ?? throw PartnerApiException.UnexpectedShape(Partner, what, "booking without id"),
+        // A bought subscription is listed among the bookings, with this marker; FitKit bills it apart from the visits.
+        Kind = item.Str("booking_behavior") == "monthly" ? PartnerCheckInKind.Subscription : PartnerCheckInKind.Visit,
         Date = item.Date("date") ?? throw PartnerApiException.UnexpectedShape(Partner, what, "booking without date"),
         MemberName = item.Str("user_name") ?? "",
         MemberEmail = item.Str("user_email") is { Length: > 0 } email ? email : null,
