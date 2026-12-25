@@ -1,0 +1,37 @@
+# Uploads the NuGet packages to GitHub Packages when a release is published on GitHub.
+# A draft release uploads nothing. The version comes from the release's tag: v1.2.3 -> 1.2.3.
+name: Packages
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test GymAutomation.slnx -c Release
+      - name: Pack
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: dotnet pack GymAutomation.slnx -c Release -p:Version="${TAG#v}"
+      # --skip-duplicate: re-running after a partial failure uploads only what is missing.
+      # --no-symbols: GitHub Packages does not accept .snupkg files.
+      - name: Upload
+        env:
+          API_KEY: ${{ github.token }}
+        run: |
+          for package in artifacts/*.nupkg; do
+            dotnet nuget push "$package" --skip-duplicate --no-symbols \
+              --source "https://nuget.pkg.github.com/$GITHUB_REPOSITORY_OWNER/index.json" --api-key "$API_KEY"
+          done

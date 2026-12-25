@@ -26,6 +26,17 @@ Everything here is **read-only**. It logs in and lists check-ins, and never scan
 
 Reference only the providers you need: an app that adds `GymAutomation.FitKit` gets no Sportmaster code. All packages target .NET 10, share one version, and ship with XML docs and symbol packages (`.snupkg`). SourceLink is wired in, but stepping into the source only works for packages built from a commit of a repository with a remote (GitHub, Azure DevOps and the like); a local build from an uncommitted tree records no source location.
 
+### Installing from GitHub Packages
+
+Each published release uploads the packages to GitHub Packages. GitHub requires a token to install from there, even for public packages: create a personal access token (classic) with the `read:packages` scope, then add the feed once per machine:
+
+```
+dotnet nuget add source https://nuget.pkg.github.com/metiq/index.json --name metiq --username <github-user> --password <token>
+dotnet add package GymAutomation.FitKit
+```
+
+On Linux and macOS, also pass `--store-password-in-clear-text`; NuGet cannot encrypt the token there. Never commit a `nuget.config` that contains a token.
+
 ## Concepts
 
 - **Connector** (`IPartnerConnector`): one per partner. It is stateless and thread-safe, so register it as a singleton. One connector serves any number of partner accounts.
@@ -372,7 +383,7 @@ To build a standalone executable (other platforms: `linux-x64`, `osx-arm64`, `os
 dotnet publish src/GymAutomation.Cli -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:GenerateDocumentationFile=false -o publish/win-x64
 ```
 
-Pushing a tag such as `v1.0.0` builds all four and creates a draft GitHub release (`.github/workflows/release.yml`).
+Pushing a tag such as `v1.0.0` builds all four and creates a draft GitHub release (`.github/workflows/release.yml`). Publishing that release uploads the NuGet packages to GitHub Packages (`.github/workflows/packages.yml`).
 
 Live tests call the real portals and are opt-in. They read credentials from the environment or `.env` and log in at most once per partner; a partner without credentials is skipped. They work with any account, and never print member data:
 
